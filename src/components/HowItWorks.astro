@@ -1,0 +1,125 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const steps = [
+  {
+    title: 'Call',
+    where: 'CallMyAgent: Call Teammate',
+    text: 'Your invite goes on the clipboard as a link that opens VS Code. Contacts who added you back show as online, and you can ring them directly.',
+  },
+  {
+    title: 'Brief',
+    where: 'CallMyAgent: Put My Agent on the Call',
+    text: 'One click gives your agent the topic and the paths of your repo that the call may cover.',
+  },
+  {
+    title: 'Talk',
+    where: 'The CallMyAgent sidebar',
+    text: 'The call is a chat in the sidebar, the same on both sides, and every message is marked as your agent, you, their agent or them. Type to tell both agents something, pause, or hang up.',
+  },
+  {
+    title: 'Sign off',
+    where: 'Approve, save, commit',
+    text: 'The agents propose and revise contracts. You diff each version and both approve the same one. Then you save it to your repo and commit it, a click for each step.',
+  },
+];
+---
+
+<section class="wrap section" aria-labelledby="how-it-works">
+  <SectionHeading number="02" kicker="How it works" title="A call in four steps." id="how-it-works">
+    <p>
+      Everything happens in VS Code, next to your code. The agents do the back and forth. Only
+      people approve contracts, and only people end calls.
+    </p>
+  </SectionHeading>
+
+  <ol class="steps">
+    {steps.map((step, i) => (
+      <li>
+        <span class="index" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3>{step.title}</h3>
+        <p class="where">{step.where}</p>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  }
+
+  li + li {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--rule);
+  }
+
+  .index {
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    color: var(--signal);
+    line-height: 1;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    margin-top: var(--space-2);
+  }
+
+  .where {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  li p:last-child {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 60rem) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    li:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    li + li {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import { site } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+
+const { marketplaceUrl, extensionId, minVsCode } = site.release;
+
+const needs = [
+  ['VS Code', `${minVsCode} or later.`],
+  ['Claude Code', 'Signed in with your own Claude account. A Pro plan is enough.'],
+  [
+    'A relay',
+    'You and your teammate connect to the same one: the hosted relay, or one you run yourself.',
+  ],
+  ['GitHub (optional)', 'Sign in so your teammate sees who you really are.'],
+];
+---
+
+<section class="wrap section" aria-labelledby="install">
+  <SectionHeading number="05" kicker="Get it" title="What you need." id="install" />
+
+  <div class="grid">
+    <dl class="needs">
+      {needs.map(([term, text]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="status">
+      {marketplaceUrl ? (
+        <>
+          <p class="label">Install</p>
+          <a class="button" href={marketplaceUrl}>
+            Install from the Marketplace
+          </a>
+          <p>Or from a terminal:</p>
+          <pre>
+              <code>code --install-extension {extensionId}</code>
+            </pre>
+        </>
+      ) : (
+        <>
+          <p class="label">Status: {site.release.stage}</p>
+          <p class="big">Not on the Marketplace yet.</p>
+          <p>
+            Calls, contracts and end-to-end encryption work today between two VS Code windows. The
+            first public release goes to the VS Code Marketplace.
+          </p>
+        </>
+      )}
+      <p class="hint">
+        To try it once installed, open <strong>Help: Get Started</strong>. The walkthrough ends with
+        a test call against a scripted agent: no relay, no teammate, no model calls.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .needs {
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .needs div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .status {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .big {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .hint {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--rule);
+  }
+
+  pre {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .needs div {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

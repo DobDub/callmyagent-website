@@ -1,0 +1,118 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const today = [
+  ['09:12', 'You ask your agent for the API shape.'],
+  ['09:15', 'You paste it into Slack.'],
+  ['09:41', 'Your teammate pastes it into their agent.'],
+  ['09:44', 'Their agent has questions. You carry them back.'],
+  ['10:30', 'Repeat until lunch.'],
+];
+
+const withCall = [
+  ['09:12', 'You call your teammate from VS Code.'],
+  ['09:13', 'Both agents get the topic and the parts of each repo in scope.'],
+  ['09:14', 'They work it out. You read along and step in twice.'],
+  ['09:27', 'You both approve the same contract. It’s in both repos.'],
+];
+---
+
+<section class="wrap section" aria-labelledby="loop-title">
+  <SectionHeading number="01" kicker="The problem" title="Stop being the relay." id="loop-title">
+    <p>
+      Integrating with a teammate’s service means carrying messages between two agents that could
+      talk to each other. CallMyAgent takes the people out of the relay and keeps them in charge.
+    </p>
+  </SectionHeading>
+
+  <div class="logs">
+    <div class="log">
+      <h3 class="label">Today</h3>
+      <ol>
+        {today.map(([time, text]) => (
+          <li>
+            <time>{time}</time>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="log new">
+      <h3 class="label">With CallMyAgent</h3>
+      <ol>
+        {withCall.map(([time, text]) => (
+          <li>
+            <time>{time}</time>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .logs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .log {
+    padding: var(--space-4);
+  }
+
+  .log + .log {
+    border-left: 1px solid var(--ink);
+  }
+
+  .new {
+    background: var(--surface);
+  }
+
+  .new h3 {
+    color: var(--signal);
+  }
+
+  ol {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--space-3);
+    padding-block: 0.65rem;
+    border-top: 1px dashed var(--rule);
+  }
+
+  time {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .log:not(.new) li:last-child span {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 48rem) {
+    .logs {
+      grid-template-columns: 1fr;
+    }
+
+    .log + .log {
+      border-left: 0;
+      border-top: 1px solid var(--ink);
+    }
+  }
+</style>

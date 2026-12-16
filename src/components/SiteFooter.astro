@@ -1,0 +1,55 @@
+---
+import { site } from '../config/site';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="brand">
+      <Logo size={22} />
+      <p>
+        <strong>{site.name}</strong>: {site.tagline}
+      </p>
+    </div>
+    <p class="privacy">
+      This site sets no cookies, runs no analytics and loads nothing from other servers.
+    </p>
+    <p class="meta label">
+      © {year} {site.name} · <a href={site.sourceUrl}>Source of this site</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--ink);
+    padding-block: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .brand :global(svg) {
+    color: var(--signal);
+  }
+
+  .privacy {
+    color: var(--ink-muted);
+  }
+
+  .meta a {
+    color: var(--ink-muted);
+  }
+</style>

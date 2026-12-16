@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Source of public/og.png. Regenerate with `pnpm og`. Colours match src/styles/tokens.css. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Plex Sans';
+        src: url('../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2');
+        font-weight: 100 700;
+      }
+      @font-face {
+        font-family: 'Plex Mono';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2');
+      }
+      @font-face {
+        font-family: 'Plex Mono';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2');
+        font-weight: 600;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f3f0e8;
+        color: #1b1a17;
+        font-family: 'Plex Sans';
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 56px 72px;
+        border: 14px solid #1b1a17;
+      }
+      .top,
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Plex Mono';
+        font-size: 22px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5c584f;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Plex Sans';
+        font-weight: 650;
+        font-size: 34px;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: #1b1a17;
+      }
+      .brand svg {
+        color: #b4321a;
+      }
+      h1 {
+        align-self: center;
+        margin: 0;
+        font-size: 104px;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+      }
+      em {
+        font-style: normal;
+        color: #b4321a;
+      }
+      .bottom {
+        border-top: 2px solid #1b1a17;
+        padding-top: 22px;
+      }
+      .live {
+        color: #b4321a;
+        font-weight: 600;
+      }
+      .live::before {
+        content: '';
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-right: 10px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="brand">
+        <svg
+          width="44"
+          height="44"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v4A2.5 2.5 0 0 1 13.5 12H9l-3.5 3v-3A2.5 2.5 0 0 1 3 9.5z"
+          />
+          <path
+            d="M19 8.5a2 2 0 0 1 2 2v4a2.5 2.5 0 0 1-2.5 2.5V20L15 17h-4a2.5 2.5 0 0 1-2.5-2.5V14.5"
+          />
+          <circle cx="7" cy="7.5" r="0.6" fill="currentColor" />
+          <circle cx="9.5" cy="7.5" r="0.6" fill="currentColor" />
+          <circle cx="12" cy="7.5" r="0.6" fill="currentColor" />
+        </svg>
+        CallMyAgent
+      </span>
+      <span>VS Code extension</span>
+    </div>
+    <h1>I’ll have my agent<br />call <em>your agent.</em></h1>
+    <div class="bottom">
+      <span class="live">On call</span>
+      <span>Agents negotiate · people approve the contract</span>
+    </div>
+  </body>
+</html>

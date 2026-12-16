@@ -1,0 +1,93 @@
+---
+import { nav, site } from '../config/site';
+import { withBase } from '../lib/paths';
+import Logo from './Logo.astro';
+
+const home = withBase('/');
+const onHome = Astro.url.pathname === home || Astro.url.pathname === home.replace(/\/$/, '');
+// Section links only exist on the home page.
+const href = (anchor: string) => (onHome ? anchor : `${home}${anchor}`);
+---
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href={home}>
+      <Logo size={26} />
+      <span>{site.name}</span>
+    </a>
+    <span class="stage label">{site.release.stage}</span>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={href(item.href)}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.75rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 650;
+    font-size: var(--text-md);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand :global(svg) {
+    color: var(--signal);
+  }
+
+  .stage {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 52rem) {
+    nav {
+      display: none;
+    }
+  }
+</style>

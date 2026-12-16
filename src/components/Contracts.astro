@@ -1,0 +1,182 @@
+---
+import { contractDiff, contractFile } from '../data/contract-diff';
+import SectionHeading from './SectionHeading.astro';
+
+const points = [
+  [
+    'Validated',
+    'Every proposal is an OpenAPI 3.1 or JSON Schema 2020-12 document, checked before you see it.',
+  ],
+  [
+    'Pinned',
+    'Each version is identified by a hash of its content. Change one character and it is a new version.',
+  ],
+  [
+    'Agreed',
+    'A contract counts as approved only when both of you accept the same hash. An agent’s approval is advisory.',
+  ],
+  [
+    'Recorded',
+    'Each of you saves it to your own repo, and .callmyagent/contracts.lock.json names both approvers.',
+  ],
+];
+---
+
+<section class="wrap section" aria-labelledby="contracts">
+  <SectionHeading
+    number="03"
+    kicker="Contracts"
+    title="The call ends with a file, not a chat log."
+    id="contracts"
+  />
+
+  <div class="grid">
+    <dl class="points">
+      {points.map(([term, text]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <figure class="file">
+      <figcaption class="file-bar">
+        <span>{contractFile}</span>
+        <span class="label">v1 → v2</span>
+      </figcaption>
+      <pre
+        tabindex="0"
+        aria-label={`${contractFile}, changes from v1 to v2`}
+      ><code>{contractDiff.map((line) => (
+        <span class:list={['line', { added: line.added }]}>
+          <span class="mark" aria-hidden="true">{line.added ? '+' : ' '}</span>
+          {line.added && <span class="visually-hidden">Added: </span>}
+          <span class="code">{line.text}</span>
+        </span>
+      ))}</code></pre>
+      <div class="file-foot">
+        <code>sha256:9c0e7a…</code>
+        <span class="ok">✓ Ana approved</span>
+        <span class="ok">✓ Ben approved</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .points {
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: var(--space-1) 0 0;
+    color: var(--ink-muted);
+  }
+
+  .file {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  .file-bar,
+  .file-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: 0.65rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .file-bar {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink);
+    font-weight: 600;
+  }
+
+  .file-foot {
+    border-top: 1px solid var(--ink);
+  }
+
+  .file-foot code {
+    color: var(--ink-muted);
+  }
+
+  .ok {
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  /* The template's own whitespace collapses; only .code keeps its spacing. */
+  pre {
+    margin: 0;
+    padding: var(--space-3) 0;
+    overflow-x: auto;
+    font-size: var(--text-xs);
+    line-height: 1.7;
+    white-space: normal;
+  }
+
+  .line {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .code {
+    white-space: pre;
+  }
+
+  .mark {
+    display: inline-block;
+    width: 1.5ch;
+    color: var(--ink-muted);
+  }
+
+  .added {
+    background: color-mix(in srgb, var(--ok) 14%, transparent);
+  }
+
+  .added .mark {
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .file {
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+  }
+</style>

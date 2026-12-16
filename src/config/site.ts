@@ -1,0 +1,28 @@
+/**
+ * Facts about the product and the site, in one place.
+ *
+ * Product facts must match the extension's own README and docs (see AGENTS.md,
+ * "Keeping the copy true"). When the extension ships, fill in `release`.
+ */
+export const site = {
+  name: 'CallMyAgent',
+  tagline: "I'll have my agent call your agent.",
+  description:
+    "CallMyAgent is a VS Code extension that puts two developers' coding agents on a call to agree an API contract. You listen in, step in, and both sign off.",
+  sourceUrl: 'https://github.com/DobDub/callmyagent-website',
+  release: {
+    /** Shown in the header and the install section. */
+    stage: 'Pre-alpha',
+    /** Set to the Marketplace listing once the extension is published. */
+    marketplaceUrl: null as string | null,
+    extensionId: 'callmyagent.callmyagent',
+    minVsCode: '1.105',
+  },
+} as const;
+
+export const nav = [
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#contracts', label: 'Contracts' },
+  { href: '#safety', label: 'Safety' },
+  { href: '#faq', label: 'FAQ' },
+] as const;

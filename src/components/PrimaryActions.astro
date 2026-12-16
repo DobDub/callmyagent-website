@@ -1,0 +1,36 @@
+---
+import { site } from '../config/site';
+
+/** Hero buttons. Before release there is nothing to install, so they point into the page. */
+const { marketplaceUrl } = site.release;
+---
+
+<div class="actions">
+  {marketplaceUrl ? (
+    <>
+      <a class="button" href={marketplaceUrl}>
+        Install for VS Code
+      </a>
+      <a class="button secondary" href="#how-it-works">
+        How a call works
+      </a>
+    </>
+  ) : (
+    <>
+      <a class="button" href="#how-it-works">
+        How a call works
+      </a>
+      <a class="button secondary" href="#install">
+        What you need
+      </a>
+    </>
+  )}
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
