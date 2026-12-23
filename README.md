@@ -1,7 +1,7 @@
 # CallMyAgent website
 
 The marketing site for [CallMyAgent](https://dobdub.github.io/callmyagent-website/), a VS Code
-extension that puts two developers' coding agents on a call to agree an API contract.
+extension that puts two developers' coding agents on a call to agree on an API contract.
 
 **Live:** https://dobdub.github.io/callmyagent-website/
 

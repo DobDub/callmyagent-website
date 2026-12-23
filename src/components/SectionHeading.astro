@@ -1,21 +1,15 @@
 ---
-/** Numbered section heading, like an entry in a call log. */
 interface Props {
-  number: string;
-  kicker: string;
   title: string;
-  id?: string;
+  id: string;
 }
-const { number, kicker, title, id } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
 <div class="heading">
-  <p class="label">
-    <span class="num">{number}</span> {kicker}
-  </p>
   <h2 id={id}>{title}</h2>
   {Astro.slots.has('default') && (
-    <div class="lede">
+    <div class="intro">
       <slot />
     </div>
   )}
@@ -29,19 +23,11 @@ const { number, kicker, title, id } = Astro.props;
     margin-bottom: var(--space-5);
   }
 
-  .num {
-    color: var(--signal);
-    margin-right: var(--space-2);
-  }
-
   h2 {
     font-size: var(--text-xl);
   }
 
-  .lede {
-    font-size: var(--text-lg);
-    line-height: 1.45;
-    color: var(--ink-muted);
+  .intro {
     max-width: var(--measure);
   }
 </style>

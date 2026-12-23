@@ -7,16 +7,13 @@ const { marketplaceUrl, extensionId, minVsCode } = site.release;
 const needs = [
   ['VS Code', `${minVsCode} or later.`],
   ['Claude Code', 'Signed in with your own Claude account. A Pro plan is enough.'],
-  [
-    'A relay',
-    'You and your teammate connect to the same one: the hosted relay, or one you run yourself.',
-  ],
-  ['GitHub (optional)', 'Sign in so your teammate sees who you really are.'],
+  ['A relay', 'The server that passes messages between you. Use the hosted one, or run your own.'],
+  ['GitHub (optional)', 'Sign in so your teammate can see it’s really you.'],
 ];
 ---
 
 <section class="wrap section" aria-labelledby="install">
-  <SectionHeading number="05" kicker="Get it" title="What you need." id="install" />
+  <SectionHeading title="What you need" id="install" />
 
   <div class="grid">
     <dl class="needs">
@@ -31,7 +28,6 @@ const needs = [
     <div class="status">
       {marketplaceUrl ? (
         <>
-          <p class="label">Install</p>
           <a class="button" href={marketplaceUrl}>
             Install from the Marketplace
           </a>
@@ -39,31 +35,26 @@ const needs = [
           <pre>
               <code>code --install-extension {extensionId}</code>
             </pre>
+          <p class="hint">
+            Then open <strong>Help: Get Started</strong>. The walkthrough ends with a test call, so
+            you can try it without a teammate.
+          </p>
         </>
       ) : (
         <>
-          <p class="label">Status: {site.release.stage}</p>
-          <p class="big">Not on the Marketplace yet.</p>
+          <p class="big">It’s not on the Marketplace yet</p>
           <p>
-            Calls, contracts and end-to-end encryption work today between two VS Code windows. The
-            first public release goes to the VS Code Marketplace.
+            CallMyAgent is pre-alpha. Calls, contracts and encryption work today between two VS Code
+            windows, but expect rough edges. The first public release will be on the VS Code
+            Marketplace.
           </p>
         </>
       )}
-      <p class="hint">
-        To try it once installed, open <strong>Help: Get Started</strong>. The walkthrough ends with
-        a test call against a scripted agent: no relay, no teammate, no model calls.
-      </p>
     </div>
   </div>
 </section>
 
 <style>
-  .section {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

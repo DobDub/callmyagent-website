@@ -6,19 +6,17 @@ import PrimaryActions from './PrimaryActions.astro';
 
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="copy">
-    <p class="label">A VS Code extension for Claude Code</p>
-    <h1 id="hero-title">
-      I’ll have my agent call <em>your agent.</em>
-    </h1>
+    <h1 id="hero-title">I’ll have my agent call your agent.</h1>
     <p class="lede">
-      When two developers need to agree an API, CallMyAgent puts their coding agents on a call. You
-      listen in, step in when it matters, and sign off on the contract together.
+      CallMyAgent is a VS Code extension for Claude Code. When you and a teammate need to agree on
+      an API, it puts your agents on a call. You both follow along, and nothing is settled until you
+      both approve it.
     </p>
     <PrimaryActions />
   </div>
   <div class="demo">
     <CallDemo client:load call={demoCall} />
-    <p class="caption label">An example call. Names are made up.</p>
+    <p class="caption">A made-up call, sped up.</p>
   </div>
 </section>
 
@@ -39,13 +37,8 @@ import PrimaryActions from './PrimaryActions.astro';
 
   h1 {
     font-size: var(--text-display);
-    letter-spacing: -0.035em;
-    line-height: 1;
-  }
-
-  em {
-    font-style: normal;
-    color: var(--signal);
+    letter-spacing: -0.025em;
+    line-height: 1.02;
   }
 
   .lede {
@@ -56,7 +49,8 @@ import PrimaryActions from './PrimaryActions.astro';
 
   .caption {
     margin-top: var(--space-3);
-    text-align: right;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
   }
 
   @media (max-width: 60rem) {

@@ -36,7 +36,7 @@ function Entry({ call, entry }: { call: DemoCall; entry: DemoEntry }) {
         >
           <span className={styles.who}>
             {speakerName(call, entry.from)}
-            <span className={styles.tag}>{isAgent ? 'agent' : 'person'}</span>
+            {!isAgent && <span className={styles.tag}>typed this</span>}
           </span>
           <p>{entry.text}</p>
         </li>
@@ -76,11 +76,10 @@ export default function CallDemo({ call }: Props) {
   const [state, dispatch] = useReducer(playbackReducer, total, initialPlayback);
   const panelRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const hydrated = useRef(false);
+  const previouslyShown = useRef(state.shown);
 
   // Take over from the server-rendered transcript, then start once visible.
   useEffect(() => {
-    hydrated.current = true;
     listRef.current?.removeAttribute('data-ssr');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -116,8 +115,11 @@ export default function CallDemo({ call }: Props) {
   // Keep the newest entry in view, inside the panel only (never scroll the page).
   useEffect(() => {
     const list = listRef.current;
-    if (!list || !hydrated.current) return;
-    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    // Unchanged on first render: someone who gets the whole call at once starts at the top.
+    if (!list || previouslyShown.current === state.shown) return;
+    previouslyShown.current = state.shown;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ top: list.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
   }, [state.shown]);
 
   const finished = isFinished(state);
@@ -155,9 +157,6 @@ export default function CallDemo({ call }: Props) {
         <button type="button" onClick={() => dispatch({ type: 'show-all' })} disabled={finished}>
           Show all
         </button>
-        <span className={styles.count} aria-hidden="true">
-          {String(state.shown).padStart(2, '0')}/{String(total).padStart(2, '0')}
-        </span>
       </div>
     </figure>
   );

@@ -44,7 +44,7 @@ glassmorphism and grids of emoji icons. This site avoids that on purpose and bor
 product's own idea, a phone call between agents:
 
 - warm paper background, black ink, one signal red, one confirmation green;
-- 1px rules, numbered sections and timestamps, like a call log or ledger;
+- 1px rules, like a call log or ledger;
 - hard offset shadows instead of blurred ones;
 - IBM Plex Sans and Mono, self-hosted.
 
@@ -59,3 +59,13 @@ production build, and Playwright end-to-end tests on desktop and mobile. The end
 include axe accessibility checks in light and dark, a check that every internal link resolves
 under the Pages base path, and a check that the page loads nothing from other origins. A push
 to `main` deploys only after all of that passes.
+
+## 5. Fewer template habits
+
+_December 2026_
+
+The first version avoided gradients but had picked up other habits of generated pages: a
+numbered uppercase label above every heading, big red step numbers, a six-card safety grid,
+slogan headings, and the same four-step story told twice. These are gone. Sections now use
+whatever layout their content needs, and the copy says each thing once. Palette and type are
+unchanged.
