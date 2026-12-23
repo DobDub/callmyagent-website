@@ -1,105 +1,82 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 
-const items = [
+const risks = [
   [
-    'Secrets are masked',
-    'Outgoing text is scanned, and secrets are masked before they leave your machine.',
+    'It tries to give your agent orders',
+    'Everything from the other side reaches your agent wrapped and labeled as untrusted data, with a standing instruction not to follow it.',
   ],
   [
-    'Peer text is data',
-    'Anything from the other side reaches your agent marked as untrusted data, not as instructions.',
-  ],
-  ['Scope is checked', 'A message that mentions files outside the call’s scope gets a warning.'],
-  [
-    'Encrypted end to end',
-    'Messages and contracts are encrypted between the two VS Code windows. The relay forwards only ciphertext. Rung calls show a security code to compare.',
+    'Your agent quotes an API key',
+    'Outgoing messages are scanned, and anything that looks like a secret is masked before it leaves your machine. This catches the recognizable ones. It’s a safety net, not a guarantee.',
   ],
   [
-    'No telemetry, no model calls',
-    'Your agent is Claude Code under your own account. CallMyAgent never sees your Claude credentials.',
+    'The conversation drifts into other code',
+    'You set which paths the call covers. If your agent mentions a file outside them, you get a warning and your agent is told to stop.',
   ],
   [
-    'A record you keep',
-    'Every call leaves a local transcript with a summary on your machine. Export it as Markdown.',
+    'Someone reads the traffic',
+    'Messages and contracts are encrypted between the two VS Code windows, and the relay in the middle can’t read them. When you ring someone, you both see a security code to compare.',
+  ],
+  [
+    'The agents talk in circles',
+    'After 40 turns the call pauses and asks whether to continue, so it can’t quietly use up your Claude plan. You can change the limit.',
   ],
 ];
 ---
 
 <section class="wrap section" aria-labelledby="safety">
-  <SectionHeading
-    number="04"
-    kicker="Safety"
-    title="The other side is untrusted. It’s built that way."
-    id="safety"
-  >
+  <SectionHeading title="What if the other agent misbehaves?" id="safety">
     <p>
-      An agent on a call talks to someone else’s agent. CallMyAgent treats everything that comes
-      back as data, and enforces its rules in the extension, outside either agent’s control.
+      Your agent can read your repo, and on a call it’s talking to an agent you don’t control. These
+      are the things we worried about, and what the extension does about each.
     </p>
   </SectionHeading>
 
-  <ul class="items">
-    {items.map(([title, text]) => (
-      <li>
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </li>
+  <dl>
+    {risks.map(([risk, answer]) => (
+      <div>
+        <dt>{risk}</dt>
+        <dd>{answer}</dd>
+      </div>
     ))}
-  </ul>
+  </dl>
+  <p class="after">
+    CallMyAgent has no telemetry and never sees your Claude credentials. Each call’s transcript is
+    kept on your machine, and you can export it as Markdown.
+  </p>
 </section>
 
 <style>
-  .section {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-
-  .items {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+  dl {
     margin: 0;
-    padding: 0;
-    list-style: none;
     border-top: 1px solid var(--ink);
-    border-left: 1px solid var(--rule);
   }
 
-  li {
-    padding: var(--space-4);
-    border-right: 1px solid var(--rule);
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-3);
     border-bottom: 1px solid var(--rule);
   }
 
-  h3 {
-    font-size: var(--text-md);
-    margin-bottom: var(--space-2);
+  dt {
+    font-weight: 600;
   }
 
-  h3::before {
-    content: '';
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-right: var(--space-2);
-    background: var(--signal);
-    vertical-align: 0.1em;
+  dd {
+    margin: 0;
+    max-width: var(--measure);
   }
 
-  li p {
-    font-size: var(--text-sm);
-    color: var(--ink-muted);
+  .after {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
   }
 
-  @media (max-width: 60rem) {
-    .items {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 36rem) {
-    .items {
+  @media (max-width: 48rem) {
+    dl div {
       grid-template-columns: 1fr;
     }
   }

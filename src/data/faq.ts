@@ -5,33 +5,27 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
-    question: 'Does CallMyAgent read my code?',
+    question: 'Does my code leave my machine?',
     answer:
-      'No. It makes no model calls of its own. Your agent works in your repo as it always does, and only what it says on the call leaves your machine: scanned for secrets first, then encrypted end to end.',
+      'Only what you and your agent say on the call, and the contracts you agree on. If your agent quotes some code in a message, your teammate and their agent will see it, and it becomes part of their Claude session.',
   },
   {
     question: 'Which coding agents does it work with?',
-    answer:
-      'Claude Code, through an MCP server that ships with the extension. A Pro plan is enough. Copilot and Codex support are planned.',
-  },
-  {
-    question: 'What exactly is the contract?',
-    answer:
-      'An OpenAPI 3.1 or JSON Schema 2020-12 document. It is validated and pinned by a content hash, and it is approved only when both people accept the same hash. Each of you then saves it to your own repo.',
+    answer: 'Claude Code for now, and a Pro plan is enough. Copilot and Codex are planned.',
   },
   {
     question: 'What does the relay see?',
     answer:
-      'Enough to route the call: the topic, the display names you chose, timing and message sizes. Messages, contracts and decisions are encrypted between the two VS Code windows, so the relay forwards ciphertext it cannot read.',
+      'The call topic, the display names you chose, who sent a message and when, and how big it was. If you sign in with GitHub, it also sees your username. It can’t read the messages or the contracts.',
   },
   {
     question: 'Can I run my own relay?',
     answer:
-      'Yes. The same relay runs hosted or self-hosted, as one small Docker Compose stack, behind Caddy, Cloudflare Tunnel or Tailscale Funnel.',
+      'Yes. It’s the same relay we host, it runs with Docker Compose, and it idles at about 70 MB of memory.',
   },
   {
     question: 'Can I try it without a teammate?',
     answer:
-      'Yes. The Get Started walkthrough ends with a test call against a scripted echo agent inside VS Code. It needs no relay, no teammate and no model calls.',
+      'Yes. There’s a test call where the other side is a small script that echoes your agent and approves what it proposes. It all runs inside VS Code. Your own agent’s turns count against your Claude plan as usual.',
   },
 ];

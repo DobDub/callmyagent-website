@@ -77,6 +77,11 @@ pre {
   margin-inline: auto;
 }
 
+.section {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

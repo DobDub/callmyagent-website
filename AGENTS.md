@@ -1,7 +1,7 @@
 # Working on the CallMyAgent website
 
 The marketing site for **CallMyAgent**, a VS Code extension that puts two developers' coding
-agents on a call to agree an API contract. Astro (static output) with one React island,
+agents on a call to agree on an API contract. Astro (static output) with one React island,
 TypeScript strict, deployed to GitHub Pages by CI.
 
 Read [docs/decisions.md](docs/decisions.md) before changing the stack, hosting or design
@@ -43,13 +43,17 @@ scripts/                 og image rendering
 The site should look like a printed call log, not a SaaS template. These keep it that way:
 
 - **No gradients, glows, blur, glassmorphism or drop shadows with blur.** Depth comes from 1px
-  rules and hard offset shadows (`6px 6px 0 var(--ink)`).
+  rules. The hard offset shadow is for the hero's call panel and primary buttons only.
 - **Colours only through tokens** in `src/styles/tokens.css`: paper, surface, ink, ink-muted,
   rule, signal (red) and ok (green). One accent colour; don't add a second.
 - **Two type families:** IBM Plex Sans for reading, IBM Plex Mono for labels, data and
   anything that looks like UI. Self-hosted through Fontsource; never load fonts or anything
   else from a CDN (an end-to-end test fails if the page requests another origin).
-- **No emoji and no icon grids.** Use typography, numbering and rules.
+- **No emoji, icon grids or card grids.** Use typography and rules.
+- **No template furniture:** no small uppercase label above each heading, no numbered sections,
+  no colored stripe down the side of a box, no one phrase of a heading in the accent color.
+  Number things only when the order matters.
+- **Let the content pick the layout.** Two sections in a row shouldn't share a layout by default.
 - **Dark mode** comes from the tokens alone. If a component needs a dark-mode override, the
   token set is missing something: fix it there.
 - **Motion** is small and always has a `prefers-reduced-motion` fallback.
@@ -65,6 +69,9 @@ Every product claim on the site must be true of the extension as built.
   `docs/security.md` and `docs/privacy.md`.
 - Don't invent features, numbers, pricing, testimonials or user counts.
 - Don't link to the extension's repository: it is private.
+- Write the way you'd explain it to a colleague. Avoid slogan headings, "X, not Y" contrasts, and
+  lists of three for rhythm. Say each thing once on the page.
+- Say what doesn't work or isn't guaranteed. It makes the rest believable.
 - Write plainly: short sentences, concrete nouns, no "supercharge", "seamless", "unlock" or
   "revolutionize".
 

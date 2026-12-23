@@ -8,7 +8,7 @@ export const site = {
   name: 'CallMyAgent',
   tagline: "I'll have my agent call your agent.",
   description:
-    "CallMyAgent is a VS Code extension that puts two developers' coding agents on a call to agree an API contract. You listen in, step in, and both sign off.",
+    "A VS Code extension that puts your coding agent on a call with your teammate's, so they can agree on an API. You both follow along and approve the result.",
   sourceUrl: 'https://github.com/DobDub/callmyagent-website',
   release: {
     /** Shown in the header and the install section. */
@@ -24,5 +24,5 @@ export const nav = [
   { href: '#how-it-works', label: 'How it works' },
   { href: '#contracts', label: 'Contracts' },
   { href: '#safety', label: 'Safety' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#faq', label: 'Questions' },
 ] as const;

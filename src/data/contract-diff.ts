@@ -1,5 +1,5 @@
 /** The contract from the hero's example call, v1 → v2. `+` lines are new in v2. */
-export const contractFile = 'orders.openapi.yaml';
+export const contractFile = 'contracts/orders/openapi.yaml';
 
 export const contractDiff: { text: string; added?: boolean }[] = [
   { text: 'openapi: 3.1.0' },
@@ -17,4 +17,5 @@ export const contractDiff: { text: string; added?: boolean }[] = [
   { text: '            application/json:' },
   { text: "              schema: { $ref: '#/components/schemas/Order' }" },
   { text: "        '304': { description: Not modified }", added: true },
+  { text: '# components.schemas.Order left out here' },
 ];

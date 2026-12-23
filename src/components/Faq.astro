@@ -4,7 +4,7 @@ import SectionHeading from './SectionHeading.astro';
 ---
 
 <section class="wrap section" aria-labelledby="faq">
-  <SectionHeading number="06" kicker="FAQ" title="Questions people ask first." id="faq" />
+  <SectionHeading title="Questions" id="faq" />
 
   <div class="list">
     {faq.map((item) => (
@@ -17,11 +17,6 @@ import SectionHeading from './SectionHeading.astro';
 </section>
 
 <style>
-  .section {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-
   .list {
     max-width: 48rem;
     border-top: 1px solid var(--ink);

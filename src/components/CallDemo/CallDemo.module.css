@@ -22,8 +22,6 @@
 }
 
 .status {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
@@ -101,7 +99,6 @@
   max-width: 88%;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--side-color);
   border-radius: var(--radius);
   background: var(--paper);
 }
@@ -114,12 +111,10 @@
 }
 
 [data-side='a'] {
-  --side-color: var(--signal);
   align-self: flex-start;
 }
 
 [data-side='b'] {
-  --side-color: var(--ink);
   align-self: flex-end;
 }
 
@@ -127,7 +122,6 @@
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
-  border-left-color: var(--side-color);
 }
 
 .message[data-author='person'] .tag {
@@ -147,14 +141,10 @@
 .tag {
   font-weight: 400;
   color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.68rem;
 }
 
 .contract {
   border-style: dashed;
-  border-left-style: solid;
 }
 
 .contract code,
@@ -217,13 +207,6 @@
   color: var(--ink-muted);
   border-color: var(--rule);
   cursor: default;
-}
-
-.count {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
 }
 
 @media (max-width: 40rem) {

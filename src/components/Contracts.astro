@@ -1,49 +1,33 @@
 ---
 import { contractDiff, contractFile } from '../data/contract-diff';
 import SectionHeading from './SectionHeading.astro';
-
-const points = [
-  [
-    'Validated',
-    'Every proposal is an OpenAPI 3.1 or JSON Schema 2020-12 document, checked before you see it.',
-  ],
-  [
-    'Pinned',
-    'Each version is identified by a hash of its content. Change one character and it is a new version.',
-  ],
-  [
-    'Agreed',
-    'A contract counts as approved only when both of you accept the same hash. An agent’s approval is advisory.',
-  ],
-  [
-    'Recorded',
-    'Each of you saves it to your own repo, and .callmyagent/contracts.lock.json names both approvers.',
-  ],
-];
 ---
 
 <section class="wrap section" aria-labelledby="contracts">
-  <SectionHeading
-    number="03"
-    kicker="Contracts"
-    title="The call ends with a file, not a chat log."
-    id="contracts"
-  />
+  <SectionHeading title="You end up with a contract in both repos" id="contracts" />
 
   <div class="grid">
-    <dl class="points">
-      {points.map(([term, text]) => (
-        <div>
-          <dt>{term}</dt>
-          <dd>{text}</dd>
-        </div>
-      ))}
-    </dl>
+    <div class="text">
+      <p>
+        A contract is an OpenAPI 3.1 or JSON Schema document. It’s validated before either of you
+        sees it.
+      </p>
+      <p>
+        Each version is identified by a hash of its content. Reformatting the file doesn’t change
+        the hash, but changing a field does. That’s how you know you both approved the same thing.
+        Your agents can say a version looks fine to them, but only your approvals count.
+      </p>
+      <p>
+        You each save it to your own repo. The lock file{' '}
+        <code>.callmyagent/contracts.lock.json</code> records who approved it. If someone edits the
+        contract later, the extension warns you that it no longer matches what was agreed.
+      </p>
+    </div>
 
     <figure class="file">
       <figcaption class="file-bar">
         <span>{contractFile}</span>
-        <span class="label">v1 → v2</span>
+        <span class="versions">v1 to v2</span>
       </figcaption>
       <pre
         tabindex="0"
@@ -65,11 +49,6 @@ const points = [
 </section>
 
 <style>
-  .section {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -77,19 +56,14 @@ const points = [
     align-items: start;
   }
 
-  .points {
-    margin: 0;
+  .text {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
-  dt {
-    font-weight: 600;
-  }
-
-  dd {
-    margin: var(--space-1) 0 0;
-    color: var(--ink-muted);
+  .text code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
   }
 
   .file {
@@ -97,7 +71,6 @@ const points = [
     background: var(--surface);
     border: 1px solid var(--ink);
     border-radius: var(--radius);
-    box-shadow: 6px 6px 0 var(--ink);
     overflow: hidden;
   }
 
@@ -116,6 +89,11 @@ const points = [
     justify-content: space-between;
     border-bottom: 1px solid var(--ink);
     font-weight: 600;
+  }
+
+  .versions {
+    font-weight: 400;
+    color: var(--ink-muted);
   }
 
   .file-foot {
@@ -171,12 +149,6 @@ const points = [
     .grid {
       grid-template-columns: 1fr;
       gap: var(--space-5);
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .file {
-      box-shadow: 4px 4px 0 var(--ink);
     }
   }
 </style>
