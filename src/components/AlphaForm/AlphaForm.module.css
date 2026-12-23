@@ -1,0 +1,60 @@
+.form {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+}
+
+.form label {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.form input[type='email'],
+.form textarea {
+  width: 100%;
+  margin-bottom: var(--space-3);
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  cursor: pointer;
+}
+
+.form button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.trap {
+  display: none;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.error {
+  margin-top: var(--space-3);
+  font-weight: 600;
+  color: var(--signal);
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.done {
+  font-weight: 600;
+}

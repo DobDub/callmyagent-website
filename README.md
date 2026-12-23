@@ -10,12 +10,13 @@ and axe. Deployed to GitHub Pages by GitHub Actions.
 
 ## Highlights
 
-- **Static first.** Every page is HTML at build time. The only client-side JavaScript is a
-  React island that plays an example call, and the page still works without it.
+- **Static first.** Every page is HTML at build time. The only client-side JavaScript is
+  two React islands, the example call and the sign-up form, and both still work without it.
 - **Accessible.** axe checks run in light and dark mode, on desktop and mobile, in CI. The demo
   respects `prefers-reduced-motion`.
-- **Private by default.** No cookies, no analytics, and no requests to other origins (fonts are
-  self-hosted). A test enforces it.
+- **Private by default.** No cookies, no analytics, and nothing loaded from other origins
+  (fonts are self-hosted). A test enforces it. The alpha sign-up form posts to Web3Forms, only when
+  someone submits it.
 - **A design system in tokens.** Colour, type and spacing live in one file, and dark mode comes
   from the tokens alone.
 
@@ -42,7 +43,7 @@ publishes it to GitHub Pages after every check passes.
 ### When the extension is released
 
 Set `release.marketplaceUrl` in `src/config/site.ts`. The hero and the install section switch
-to an install button.
+to an install button, and the alpha sign-up form goes away.
 
 ### Using a custom domain later
 

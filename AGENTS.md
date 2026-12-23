@@ -1,7 +1,7 @@
 # Working on the CallMyAgent website
 
 The marketing site for **CallMyAgent**, a VS Code extension that puts two developers' coding
-agents on a call to agree on an API contract. Astro (static output) with one React island,
+agents on a call to agree on an API contract. Astro (static output) with two React islands,
 TypeScript strict, deployed to GitHub Pages by CI.
 
 Read [docs/decisions.md](docs/decisions.md) before changing the stack, hosting or design
@@ -33,6 +33,7 @@ src/
   layouts/BaseLayout     <head> (SEO, Open Graph), header, footer
   components/            one .astro file per page section, in page order in pages/index.astro
   components/CallDemo/   the React island: pure playback reducer + component + tests
+  components/AlphaForm/  the sign-up form island; posts to Web3Forms (key in config/site.ts)
   pages/                 index, 404, robots.txt
 tests/e2e/               Playwright: smoke, accessibility (axe), links, no third-party requests
 scripts/                 og image rendering
@@ -83,6 +84,7 @@ Every product claim on the site must be true of the extension as built.
   `/callmyagent-website/` on GitHub Pages.
 - Content that changes more often than layout (FAQ, demo script) lives in `src/data/` as typed
   TypeScript.
+- Tests never post to Web3Forms: intercept the request. A real post emails the owner.
 - Work on a branch, open a pull request, and let CI pass before merging. Merging to `main`
   deploys.
 

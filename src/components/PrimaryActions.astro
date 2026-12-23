@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 
-/** Hero buttons. Before release there is nothing to install, so they point into the page. */
+/** Hero buttons. Before release, the main one leads to the alpha sign-up. */
 const { marketplaceUrl } = site.release;
 ---
 
@@ -17,11 +17,11 @@ const { marketplaceUrl } = site.release;
     </>
   ) : (
     <>
-      <a class="button" href="#how-it-works">
-        How a call works
+      <a class="button" href="#alpha">
+        Join the alpha
       </a>
-      <a class="button secondary" href="#install">
-        What you need
+      <a class="button secondary" href="#how-it-works">
+        How a call works
       </a>
     </>
   )}

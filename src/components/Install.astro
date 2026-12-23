@@ -1,5 +1,6 @@
 ---
 import { site } from '../config/site';
+import AlphaForm from './AlphaForm/AlphaForm';
 import SectionHeading from './SectionHeading.astro';
 
 const { marketplaceUrl, extensionId, minVsCode } = site.release;
@@ -25,7 +26,7 @@ const needs = [
       ))}
     </dl>
 
-    <div class="status">
+    <div class="status" id="alpha">
       {marketplaceUrl ? (
         <>
           <a class="button" href={marketplaceUrl}>
@@ -42,12 +43,13 @@ const needs = [
         </>
       ) : (
         <>
-          <p class="big">It’s not on the Marketplace yet</p>
+          <h3 class="big">Join the alpha</h3>
           <p>
-            CallMyAgent is pre-alpha. Calls, contracts and encryption work today between two VS Code
-            windows, but expect rough edges. The first public release will be on the VS Code
-            Marketplace.
+            CallMyAgent isn’t on the VS Code Marketplace yet. Calls, contracts and encryption work
+            today between two VS Code windows, but expect rough edges. Leave your email and we’ll
+            tell you when there’s a build to try.
           </p>
+          <AlphaForm client:visible {...site.signup} />
         </>
       )}
     </div>
