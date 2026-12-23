@@ -86,3 +86,47 @@ test('unknown pages get the 404 page', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Nobody picked up.' })).toBeVisible();
 });
+
+test.describe('alpha sign-up', () => {
+  const endpoint = 'https://api.web3forms.com/**';
+
+  test.beforeEach(async ({ page }) => {
+    // Nothing here may reach the real service: every submission emails the owner.
+    await page.route(endpoint, (route) => route.abort());
+    await page.goto('./');
+    const island = page.locator('astro-island', { has: page.locator('#alpha-email') });
+    await island.scrollIntoViewIfNeeded();
+    await expect(island).not.toHaveAttribute('ssr');
+  });
+
+  test('sends the form and confirms', async ({ page }) => {
+    let sent: Record<string, string> = {};
+    await page.route(endpoint, async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({ json: { success: true } });
+    });
+    await page.getByLabel('Email').fill('ana@example.com');
+    await page.getByLabel('What would you use it for?').fill('Agreeing on APIs');
+    await page.getByRole('button', { name: 'Join the alpha' }).click();
+    await expect(page.getByText('you’re on the list')).toBeFocused();
+    expect(sent).toMatchObject({ email: 'ana@example.com', message: 'Agreeing on APIs' });
+    expect(sent.access_key).toBeTruthy();
+    expect(sent.botcheck).toBeUndefined();
+  });
+
+  test('keeps what was typed when sending fails', async ({ page }) => {
+    await page.getByLabel('Email').fill('ana@example.com');
+    await page.getByRole('button', { name: 'Join the alpha' }).click();
+    await expect(page.getByRole('alert')).toContainText('Couldn’t reach');
+    await expect(page.getByLabel('Email')).toHaveValue('ana@example.com');
+  });
+
+  test('does not send without a valid email', async ({ page }) => {
+    let requests = 0;
+    page.on('request', (r) => void (r.url().includes('web3forms') && requests++));
+    await page.getByLabel('Email').fill('not-an-email');
+    await page.getByRole('button', { name: 'Join the alpha' }).click();
+    await expect(page.getByLabel('Email')).toBeFocused();
+    expect(requests).toBe(0);
+  });
+});

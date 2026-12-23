@@ -18,6 +18,11 @@ export const site = {
     extensionId: 'callmyagent.callmyagent',
     minVsCode: '1.105',
   },
+  /** Alpha sign-ups. Web3Forms emails each one to the owner; the key is meant to be public. */
+  signup: {
+    endpoint: 'https://api.web3forms.com/submit',
+    accessKey: '826cc98e-552b-4e31-922f-bb663c799eeb',
+  },
 } as const;
 
 export const nav = [
